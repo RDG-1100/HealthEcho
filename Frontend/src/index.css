@@ -244,5 +244,218 @@ body {
   border-radius: 12px;
   color: white;
 }
+/* =========================
+   VOICE AREA
+========================= */
 
+.voice-area {
+  position: absolute;
+  top: 72%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.voice-orb {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+}
+
+.voice-orb:hover {
+  transform: scale(1.06);
+}
+
+.voice-orb:active {
+  transform: scale(0.96);
+}
+
+.listening-label {
+  margin: 0;
+  color: white;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================
+   CONVERSATION PANEL
+========================= */
+
+.conversation-panel {
+  position: fixed;
+  top: 7.5%;
+  left: 25%;
+  width: 50%;
+  height: 85vh;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 10;
+
+  padding: 18px;
+  color: white;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.conversation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.conversation-status {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.conversation-messages {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding-top: 14px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.message-bubble {
+  max-width: 90%;
+  padding: 11px 14px;
+
+  border-radius: 15px;
+
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.message-bubble.user {
+  align-self: flex-end;
+  background: rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .voice-area {
+    top: 76%;
+  }
+}
+
+/* ASSISTANT MESSAGE */
+
+.message-bubble.assistant {
+  align-self: flex-start;
+  background: rgba(20, 40, 35, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.message-bubble.typing {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.voice-orb:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================
+   EMERGENCY MESSAGE
+========================= */
+
+.message-bubble.emergency-message {
+  align-self: stretch;
+  max-width: 100%;
+
+  color: #fff;
+  background: rgba(125, 24, 24, 0.82);
+
+  border: 1px solid rgba(255, 135, 135, 0.75);
+  border-left: 4px solid #ff5555;
+
+  box-shadow: 0 5px 20px rgba(80, 0, 0, 0.2);
+}
+
+.emergency-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.emergency-icon {
+  width: 21px;
+  height: 21px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #ff5555;
+  color: white;
+
+  font-weight: 800;
+}
+
+.detected-signs {
+  margin-top: 12px;
+  padding-top: 10px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.conversation-status.status-emergency {
+  color: #ffaaaa;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .conversation-panel {
+    top: 8%;
+    left: 5%;
+    width: 90%;
+    height: 82vh;
+    border-radius: 16px;
+  }
+}
 
