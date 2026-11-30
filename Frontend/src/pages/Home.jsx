@@ -13,6 +13,11 @@ export default function Home() {
   const messagesRef = useRef([]);
   const audioRef = useRef(null);
   const messagesEndRef = useRef(null);
+  const conversationIdRef = useRef(
+    typeof crypto !== "undefined" && crypto.randomUUID
+      ? crypto.randomUUID()
+      : `health-echo-${Date.now()}`
+  );
 
   const stopCurrentAudio = useCallback(() => {
     const audio = audioRef.current;
@@ -96,11 +101,12 @@ export default function Home() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            messages: updatedMessages.slice(-12).map((message) => ({
+            messages: updatedMessages.slice(-30).map((message) => ({
               role: message.role,
               content: message.text,
             })),
             language_code: languageCode,
+            conversation_id: conversationIdRef.current,
           }),
         }
       );
