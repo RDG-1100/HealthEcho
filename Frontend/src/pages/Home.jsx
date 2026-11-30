@@ -39,7 +39,7 @@ export default function Home() {
   const prepareSpeech = useCallback(async (text, languageCode) => {
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/tts",
+        "/api/tts",
         {
           method: "POST",
           headers: {
@@ -94,7 +94,7 @@ export default function Home() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/chat",
+        "/api/chat",
         {
           method: "POST",
           headers: {

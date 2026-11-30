@@ -2,8 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Mic, MicOff } from "lucide-react";
 
-const API_URL = "http://127.0.0.1:8000";
-
 export default function VoiceOrb({
   onTranscript,
   onListeningChange,
@@ -138,7 +136,7 @@ export default function VoiceOrb({
         `health-echo-recording.${extension}`
       );
 
-      const response = await fetch(`${API_URL}/api/stt`, {
+      const response = await fetch("/api/stt", {
         method: "POST",
         body: formData,
       });

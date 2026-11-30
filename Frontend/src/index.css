@@ -286,6 +286,7 @@ body {
 
 /* =========================
    CONVERSATION PANEL
+   FROSTED GLASS
 ========================= */
 
 .conversation-panel {
@@ -304,11 +305,18 @@ body {
   padding: 18px;
   color: white;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+
+  /* Transparent frosted glass */
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+
+  border: 1px solid rgba(255, 255, 255, 0.22);
+
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12);
 }
 
 .conversation-header {
@@ -318,7 +326,7 @@ body {
   gap: 10px;
 
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 
   font-size: 14px;
   font-weight: 600;
@@ -327,7 +335,7 @@ body {
 .conversation-status {
   font-size: 11px;
   font-weight: 400;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 .conversation-messages {
@@ -342,6 +350,10 @@ body {
   scroll-behavior: smooth;
 }
 
+/* =========================
+   MESSAGE BUBBLES
+========================= */
+
 .message-bubble {
   max-width: 90%;
   padding: 11px 14px;
@@ -351,12 +363,27 @@ body {
   font-size: 14px;
   line-height: 1.5;
   overflow-wrap: anywhere;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .message-bubble.user {
   align-self: flex-end;
-  background: rgba(255, 255, 255, 0.24);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.message-bubble.assistant {
+  align-self: flex-start;
+
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.message-bubble.typing {
+  opacity: 0.7;
+  font-style: italic;
 }
 
 /* =========================
@@ -367,19 +394,6 @@ body {
   .voice-area {
     top: 76%;
   }
-}
-
-/* ASSISTANT MESSAGE */
-
-.message-bubble.assistant {
-  align-self: flex-start;
-  background: rgba(20, 40, 35, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.message-bubble.typing {
-  opacity: 0.7;
-  font-style: italic;
 }
 
 .voice-orb:disabled {
@@ -455,7 +469,13 @@ body {
     left: 5%;
     width: 90%;
     height: 82vh;
-    border-radius: 16px;
+
+    padding: 15px;
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
   }
 }
 
